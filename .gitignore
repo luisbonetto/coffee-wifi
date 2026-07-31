@@ -1,0 +1,12 @@
+# IDEs and Editors
+.idea/
+*.iml
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Enviroment
+venv/
+ENV/
