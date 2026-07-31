@@ -36,14 +36,21 @@ def home():
 def add_cafe():
     form = CafeForm()
     if form.validate_on_submit():
-        with open('cafe-data.csv', mode= 'a', encoding='utf-8') as csv_file:
-            csv_file.write(f"\n{form.cafe.data},"
-                           f"{form.location.data},"
-                           f"{form.open.data},"
-                           f"{form.close.data},"
-                           f"{form.coffee_rating.data},"
-                           f"{form.wifi_rating.data},"
-                           f"{form.power_rating.data}")
+        # with open('cafe-data.csv', mode= 'a', encoding='utf-8') as csv_file:
+        #     csv_file.write(f"\n{form.cafe.data},"
+        #                    f"{form.location.data},"
+        #                    f"{form.open.data},"
+        #                    f"{form.close.data},"
+        #                    f"{form.coffee_rating.data},"
+        #                    f"{form.wifi_rating.data},"
+        #                    f"{form.power_rating.data}")
+        with open('cafe-data.csv', mode='a', newline='\n', encoding='utf-8') as csv_file:
+            writer = csv.writer(csv_file)
+            writer.writerow([
+                form.cafe.data, form.location.data, form.open.data,
+                form.close.data, form.coffee_rating.data,
+                form.wifi_rating.data, form.power_rating.data
+            ])
             return redirect(url_for('cafes'))
     return render_template('add.html', form=form)
 
